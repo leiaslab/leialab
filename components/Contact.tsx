@@ -18,7 +18,7 @@ export default function Contact() {
           <div className="mt-7 flex items-start gap-4">
             <Image src="/mariano.jpg" alt="Mariano Arrieta" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover" />
             <div>
-              <p className="font-semibold">Soy Mariano Arrieta</p>
+              <p className="font-semibold">Soy Mariano</p>
               <p className="mt-1 max-w-sm text-sm leading-relaxed text-slate-300">Desarrollo apps y automatizaciones. Te acompaño desde la idea hasta la puesta en marcha.</p>
             </div>
           </div>
