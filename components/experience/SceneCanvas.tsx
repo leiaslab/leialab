@@ -5,10 +5,11 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { MotionRef } from "./types";
+import { CUBE_PALETTE } from "./palette";
 
 const ease = (a: number, b: number, value: number) => THREE.MathUtils.smoothstep(value, a, b);
 const mix = THREE.MathUtils.lerp;
-const colors = ["#b895ff", "#9475e8", "#dfbbff", "#9769df", "#eee3ff", "#c38fe2", "#a184ea"];
+const colors = Object.values(CUBE_PALETTE);
 
 function makeCodeTexture(index: number) {
   const canvas = document.createElement("canvas");
@@ -65,7 +66,7 @@ function Core({ motion, paused }: { motion: MotionRef; paused: boolean }) {
     const geometry = new RoundedBoxGeometry(.6, .6, .6, 3, .045);
     const dummy = new THREE.Object3D();
     const shades = colors.map(color => new THREE.Color(color));
-    return { geometry, dummy, shades, accents: { ai: new THREE.Color("#92f2df"), automation: new THREE.Color("#e79cde"), app: new THREE.Color("#bba0ef") } };
+    return { geometry, dummy, shades, accents: { ai: new THREE.Color(CUBE_PALETTE.electricViolet), automation: new THREE.Color(CUBE_PALETTE.fuchsia), app: new THREE.Color(CUBE_PALETTE.violet) } };
   }, []);
   useEffect(() => {
     if (ref.current) { for (let i = 0; i < 27; i++) ref.current.setColorAt(i, resources.shades[i % resources.shades.length]); if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true; }
@@ -106,9 +107,9 @@ function Core({ motion, paused }: { motion: MotionRef; paused: boolean }) {
   });
   return <group ref={group}>
     <instancedMesh ref={ref} args={[resources.geometry, undefined, 27]} frustumCulled={false}>
-      <meshPhysicalMaterial roughness={.25} metalness={.38} clearcoat={.9} clearcoatRoughness={.16} emissive="#9d77de" emissiveIntensity={.08} transparent />
+      <meshPhysicalMaterial roughness={.25} metalness={.38} clearcoat={.9} clearcoatRoughness={.16} emissive={CUBE_PALETTE.violet} emissiveIntensity={.12} transparent />
     </instancedMesh>
-    <group ref={orbit}><mesh><torusGeometry args={[2.1, .006, 6, 120]} /><meshBasicMaterial color="#9c7ee9" transparent opacity={.35} /></mesh><mesh rotation={[.08, 0, 0]}><torusGeometry args={[2.2, .003, 6, 120]} /><meshBasicMaterial color="#e5c6ff" transparent opacity={.2} /></mesh></group>
+    <group ref={orbit}><mesh><torusGeometry args={[2.1, .006, 6, 120]} /><meshBasicMaterial color={CUBE_PALETTE.fuchsia} transparent opacity={.45} /></mesh><mesh rotation={[.08, 0, 0]}><torusGeometry args={[2.2, .003, 6, 120]} /><meshBasicMaterial color={CUBE_PALETTE.electricViolet} transparent opacity={.3} /></mesh></group>
   </group>;
 }
 
