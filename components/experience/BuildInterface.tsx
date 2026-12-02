@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Activity, Boxes, Braces, CircleCheck, Command, Cpu, Database, Layers3, Link2, MessageSquare, Workflow } from "lucide-react";
+import { AI_DEMO_EVENT } from "../navigation";
 import type { DemoMode } from "./types";
 
 const modes: { id: DemoMode; label: string }[] = [
@@ -14,6 +15,11 @@ export default function BuildInterface({ inert, onModeChange }: { inert: boolean
   const [mode, setMode] = useState<DemoMode>("app");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
+  useEffect(() => {
+    function showAI() { setMode("ai"); onModeChange("ai"); }
+    window.addEventListener(AI_DEMO_EVENT, showAI);
+    return () => window.removeEventListener(AI_DEMO_EVENT, showAI);
+  }, [onModeChange]);
   function select(value: DemoMode) { setMode(value); onModeChange(value); }
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number;

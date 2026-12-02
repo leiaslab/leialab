@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./experience.css";
+@import "./services.css";
+@import "./mobile-navigation.css";
 
 :root {
   --background: #080810;

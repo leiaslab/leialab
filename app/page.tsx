@@ -5,6 +5,7 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import LeiaBot from "@/components/LeiaBot";
+import MobileNavigation from "@/components/MobileNavigation";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       </main>
       <Footer />
       <LeiaBot />
+      <MobileNavigation />
     </>
   );
 }

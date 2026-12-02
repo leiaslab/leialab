@@ -13,7 +13,7 @@ export default function LeiaBot() {
       rel="noopener noreferrer"
       aria-label="Hablar con Mariano por WhatsApp, abre en otra pestaña"
       title="Hablemos por WhatsApp"
-      className="fixed bottom-4 right-4 z-[100] block h-14 w-14 rounded-full shadow-lg sm:h-16 sm:w-16"
+      className="leia-contact-float fixed bottom-4 right-4 z-[100] block h-14 w-14 rounded-full shadow-lg sm:h-16 sm:w-16"
     >
       <span aria-hidden="true" className="leiabot-greeting absolute bottom-full right-0 mb-3 block w-max max-w-[calc(100vw-32px)] rounded-2xl rounded-br-sm border border-violet-400/40 bg-[#1c1c32] px-4 py-2.5 text-sm font-semibold text-violet-200 shadow-lg">
         ¡Guau guau! Soy LeiaBot 🐾
