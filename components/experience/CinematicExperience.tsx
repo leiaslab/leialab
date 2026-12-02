@@ -92,8 +92,10 @@ export default function CinematicExperience() {
       <div className="hero-copy"><div className="hero-copy-inner"><p className="experience-eyebrow"><span /> ESTUDIO DE SOFTWARE & IA</p><h1 id="hero-title">Del código<br /><em>a lo real.</em></h1><p className="hero-description">Ideas que toman forma.<br />Software que transforma tu día a día.</p><span className="hero-coordinate" aria-hidden="true">IMAGINAR. CONECTAR. CREAR.</span></div></div>
       <Terminal />
       <div className="hero-scroll-cue" aria-hidden="true"><span className="scroll-line" /><span>DESLIZÁ PARA CONSTRUIR</span><span>↓</span></div>
+      <div className="build-layout">
       <div className="build-copy"><div className="build-copy-inner"><p className="experience-eyebrow"><span /> DE LA IDEA A LA EXPERIENCIA</p><h2 id={staticMode ? "ia" : undefined}>Las piezas cambian.<br /><em>Tu visión manda.</em></h2><p>Apps, automatizaciones e inteligencia artificial.<br className="desktop-break" /> Conectadas a lo que tu negocio necesita.</p><span className="build-explore">EXPLORÁ LAS POSIBILIDADES <span aria-hidden="true">↗</span></span></div></div>
       <BuildInterface inert={!staticMode && !buildActive} onModeChange={handleModeChange} />
+      </div>
       <div className="experience-signature" aria-hidden="true"><span>LEIA LAB / CREATIVE SYSTEMS</span><span>SOFTWARE CON IDENTIDAD.</span></div>
     </div>
   </section>;

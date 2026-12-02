@@ -31,6 +31,7 @@
 .terminal-caret { display:inline-block; width:5px; height:12px; margin-left:3px; vertical-align:middle; background:#d0a8ff; animation:hero-code-cursor 1.2s step-end infinite; }
 .hero-scroll-cue { position:absolute; bottom:4%; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:15px; white-space:nowrap; z-index:3; color:#b6a8c5; font:8px/1 var(--font-mono); letter-spacing:.14em; }
 .scroll-line { width:35px; height:1px; background:#be97e66e; }
+.build-layout { display:contents; }
 .build-copy { position:absolute; left:7%; top:31%; width:32%; z-index:3; pointer-events:none; }
 .experience-motion .build-copy-inner { opacity:0; }
 .build-copy h2 { font-size:clamp(35px,4vw,64px); font-weight:500; line-height:1.12; letter-spacing:-.06em; margin:0; color:#f5efff; }
